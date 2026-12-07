@@ -65,8 +65,9 @@ public class WebActivity extends Activity {
         ganti.setBackgroundColor(Color.parseColor("#f0efe8"));
         ganti.setTextColor(Color.parseColor("#4a4a44"));
         ganti.setOnClickListener(v -> {
-            Alamat.simpan(WebActivity.this, "");
-            startActivity(new Intent(WebActivity.this, AlamatActivity.class));
+            Intent ke = new Intent(WebActivity.this, AlamatActivity.class);
+            ke.putExtra(AlamatActivity.EXTRA_UBAH, true);
+            startActivity(ke);
             finish();
         });
 

@@ -29,6 +29,9 @@ import android.widget.TextView;
  */
 public class AlamatActivity extends Activity {
 
+    /** Diisi `true` saat dibuka dari tombol "Ganti alamat". */
+    public static final String EXTRA_UBAH = "ubah";
+
     private EditText isian;
     private TextView pesan;
 
@@ -36,9 +39,18 @@ public class AlamatActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Kalau alamat sudah pernah diisi, langsung buka layar web.
+        /*
+         * `EXTRA_UBAH` dipasang oleh tombol "Ganti alamat" di layar web.
+         * Tanpa penanda ini, alamat tersimpan langsung membuka layar web
+         * lagi sehingga form tidak pernah muncul. Saat mengubah, form
+         * tetap dibuka dan kolomnya diisi alamat yang sedang dipakai —
+         * pengelola hotel biasanya hanya ingin membetulkan satu huruf,
+         * bukan mengetik ulang seluruh alamat.
+         */
         String tersimpan = Alamat.baca(this);
-        if (!tersimpan.isEmpty()) {
+        boolean mengubah = getIntent().getBooleanExtra(EXTRA_UBAH, false);
+
+        if (!tersimpan.isEmpty() && !mengubah) {
             bukaWeb(tersimpan);
             return;
         }
@@ -69,6 +81,10 @@ public class AlamatActivity extends Activity {
         isian.setInputType(InputType.TYPE_TEXT_VARIATION_URI);
         isian.setSingleLine(true);
         isian.setTextColor(Color.parseColor("#14150f"));
+        if (mengubah) {
+            isian.setText(tersimpan);
+            isian.setSelection(tersimpan.length());
+        }
         akar.addView(isian, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
 
         TextView bantuan = new TextView(this);
