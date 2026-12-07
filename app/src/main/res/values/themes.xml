@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Tema bawaan aplikasi.
+
+  Tanpa ini, Android memakai tema gelap bawaan sistem dan teks di layar isian
+  alamat (yang dilatari krem terang) bisa nyaris tidak terbaca.
+
+  `windowBackground` disamakan dengan latar layar isian supaya tidak ada
+  kedipan putih/hitam saat aplikasi dibuka.
+-->
+<resources>
+    <style name="Tema" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#fcfcf8</item>
+        <item name="android:statusBarColor">#f0efe8</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

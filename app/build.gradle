@@ -1,0 +1,75 @@
+// Proyek ini HANYA membungkus halaman booking web ke dalam aplikasi Android.
+// Tidak ada logika hotel di sini: sumber kebenaran tetap web.
+//
+// Versi plugin mengikuti yang SUDAH TERBUKTI jalan di kost-autopilot
+// (AGP 9.4.1 + Gradle 9.8.2). Dua hal yang mudah salah:
+//
+//   1. AGP 8.x menolak Gradle 9; AGP 9.x butuh Gradle 9.
+//   2. AGP tidak ada di Gradle Plugin Portal, jadi blok
+//      `plugins { id 'com.android.application' }` akan gagal dengan
+//      "plugin was not found". Harus lewat buildscript + google().
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.4.1'
+    }
+}
+
+apply plugin: 'com.android.application'
+
+android {
+    namespace = "id.sysmatel.booking"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId "id.sysmatel.booking"
+        minSdk = 26
+        targetSdk = 37
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    // Tanda tangan rilis. Keystore TIDAK masuk repo (lihat .gitignore).
+    // Kalau berkasnya tidak ada, rilis memakai kunci debug supaya APK tetap
+    // bisa dipasang untuk dibagikan lewat WhatsApp. Jangan unggah APK
+    // bertanda-tangan-debug ke Play Store.
+    def keystoreProps = new Properties()
+    def keystoreFile = rootProject.file('keystore.properties')
+    def hasKeystore = keystoreFile.exists()
+    if (hasKeystore) keystoreProps.load(new FileInputStream(keystoreFile))
+
+    signingConfigs {
+        if (hasKeystore) {
+            release {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig hasKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Tanpa pustaka apa pun: aplikasi ini hanya WebView + satu layar isian alamat.
+dependencies {}

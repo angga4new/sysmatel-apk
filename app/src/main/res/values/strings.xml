@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Seluruh teks yang dilihat pengguna. Dikumpulkan di sini supaya kalau nanti
+  perlu versi bahasa Inggris, tidak ada teks yang tertinggal di dalam kode.
+-->
+<resources>
+    <string name="app_name">Sysmatel Booking</string>
+
+    <string name="alamat_judul">Masukkan alamat hotel</string>
+    <string name="alamat_contoh">hotel.contoh.com</string>
+    <string name="alamat_bantuan">Alamat yang diberikan pengelola hotel, sama seperti yang dibuka di peramban.</string>
+    <string name="alamat_mulai">Buka</string>
+    <string name="alamat_kosong">Alamat belum diisi.</string>
+    <string name="alamat_butuh_https">Alamat harus diawali https://. Alamat http:// hanya diizinkan untuk server lokal di jaringan kantor atau sekolah.</string>
+
+    <string name="ganti_alamat">Ganti alamat</string>
+</resources>

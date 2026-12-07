@@ -1,0 +1,15 @@
+# Berkas hasil build — jangan masuk repo.
+build/
+.gradle/
+local.properties
+
+# Kunci tanda tangan. Kalau ini bocor, orang lain bisa menerbitkan
+# pembaruan atas nama aplikasi kita.
+keystore.properties
+*.jks
+*.keystore
+
+# Berkas IDE
+.idea/
+*.iml
+.DS_Store
