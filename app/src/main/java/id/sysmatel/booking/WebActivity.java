@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowInsets;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -59,6 +60,7 @@ public class WebActivity extends Activity {
 
         Button ganti = new Button(this);
         ganti.setText(R.string.ganti_alamat);
+        ganti.setAllCaps(false);
         ganti.setTextSize(12f);
         ganti.setBackgroundColor(Color.parseColor("#f0efe8"));
         ganti.setTextColor(Color.parseColor("#4a4a44"));
@@ -96,6 +98,26 @@ public class WebActivity extends Activity {
                 Gravity.CENTER));
 
         setContentView(bingkai);
+
+        /*
+         * Android 15+ memaksa aplikasi menggambar sampai ke balik status bar
+         * (edge-to-edge). Tanpa padding ini, bilah "Ganti alamat" tertutup
+         * jam dan ikon baterai sehingga tombolnya tidak bisa ditekan.
+         */
+        akar.setOnApplyWindowInsetsListener((v, insets) -> {
+            v.setPadding(
+                    0,
+                    insets.getInsets(WindowInsets.Type.statusBars()).top,
+                    0,
+                    /*
+                     * Tombol navigasi Android juga melayang di atas aplikasi.
+                     * Tanpa padding bawah, tautan terakhir di halaman web
+                     * tertutup tombol segitiga/lingkaran/kotak.
+                     */
+                    insets.getInsets(WindowInsets.Type.navigationBars()).bottom);
+            return insets;
+        });
+
         web.loadUrl(alamatAwal);
     }
 

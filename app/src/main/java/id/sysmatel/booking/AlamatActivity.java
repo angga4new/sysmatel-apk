@@ -9,6 +9,7 @@ import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup.LayoutParams;
+import android.view.WindowInsets;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -86,6 +87,7 @@ public class AlamatActivity extends Activity {
 
         Button mulai = new Button(this);
         mulai.setText(R.string.alamat_mulai);
+        mulai.setAllCaps(false);
         mulai.setTextSize(15f);
         mulai.setTextColor(Color.WHITE);
         GradientDrawable latar = new GradientDrawable();
@@ -102,6 +104,17 @@ public class AlamatActivity extends Activity {
         ScrollView gulir = new ScrollView(this);
         gulir.addView(akar);
         setContentView(gulir);
+
+        /*
+         * Android 15+ menggambar sampai ke balik status bar. Tanpa padding
+         * ini judul aplikasi tertutup jam dan ikon baterai.
+         */
+        final int tepiAwal = tepi;
+        gulir.setOnApplyWindowInsetsListener((v, insets) -> {
+            v.setPadding(0, insets.getInsets(WindowInsets.Type.statusBars()).top, 0, 0);
+            akar.setPadding(tepiAwal, tepiAwal, tepiAwal, tepiAwal);
+            return insets;
+        });
     }
 
     private void mulai() {
