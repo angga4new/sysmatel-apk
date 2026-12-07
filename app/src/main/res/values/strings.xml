@@ -14,4 +14,9 @@
     <string name="alamat_butuh_https">Alamat harus diawali https://. Alamat http:// hanya diizinkan untuk server lokal di jaringan kantor atau sekolah.</string>
 
     <string name="ganti_alamat">Ganti alamat</string>
+
+    <!-- Layar saat jaringan mati di dalam WebView. -->
+    <string name="mati_judul">Tidak ada sambungan internet</string>
+    <string name="mati_isi">Ketersediaan kamar berubah tiap hari, jadi aplikasi tidak menyimpan salinan lama — takut Anda datang ke hotel dan kamarnya sudah dipesan orang lain.</string>
+    <string name="mati_coba">Coba lagi</string>
 </resources>
